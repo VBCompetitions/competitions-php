@@ -29,6 +29,8 @@ final class Competition implements JsonSerializable
     /** @var array The contacts for the Competition */
     private array $contacts = [];
 
+    /** @var ?array An array of string values as a verbose description of the nature of the group */
+    protected ?array $description = null;
 
     /** @var ?string Free form string to add notes about the competition.  This can be used for arbitrary content that various implementations can use */
     private ?string $notes = null;
@@ -148,6 +150,10 @@ final class Competition implements JsonSerializable
             }
         }
 
+        if (property_exists($competition_data, 'description')) {
+            $competition->setDescription($competition_data->description);
+        }
+
         if (property_exists($competition_data, 'contacts')) {
             foreach ($competition_data->contacts as $contact_data) {
                 $competition->addContact((new CompetitionContact($competition, $contact_data->id, $contact_data->roles))->loadFromData($contact_data));
@@ -223,6 +229,10 @@ final class Competition implements JsonSerializable
 
         if ($this->notes !== null) {
             $competition->notes = $this->notes;
+        }
+
+        if ($this->description !== null) {
+            $competition->description = $this->description;
         }
 
         if (count($this->clubs) > 0) {
@@ -497,6 +507,28 @@ final class Competition implements JsonSerializable
 
         unset($this->contact_lookup->$id);
         $this->contacts = array_values(array_filter($this->contacts, fn(CompetitionContact $el): bool => $el->getID() !== $id));
+        return $this;
+    }
+
+    /**
+     * Get the description for this group
+     *
+     * @return ?array the description for this group
+     */
+    public function getDescription() : ?array
+    {
+        return $this->description;
+    }
+
+    /**
+     * Set the description for this group
+     *
+     * @param array<string>|null $description The description for this group
+     * @return Group The Group instance
+     */
+    public function setDescription(?array $description) : Competition
+    {
+        $this->description = $description;
         return $this;
     }
 

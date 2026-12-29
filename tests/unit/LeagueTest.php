@@ -97,6 +97,8 @@ final class LeagueTest extends TestCase {
         if ($league instanceof League) {
             // We do this so IDEs don't complain about (Group) $league not having a getLeagueTable method
             $table = $league->getLeagueTable();
+        } else {
+            $this->fail('League should be an instance of League');
         }
 
         $this->assertTrue($league->isComplete(), 'Group should be found as completed');
@@ -197,6 +199,8 @@ final class LeagueTest extends TestCase {
         if ($league instanceof League) {
             // We do this so IDEs don't complain about (Group) $league not having a getLeagueTable method
             $table = $league->getLeagueTable();
+        } else {
+            $this->fail('League should be an instance of League');
         }
 
         $this->assertTrue($league->isComplete(), 'Group should be found as completed');
@@ -286,6 +290,8 @@ final class LeagueTest extends TestCase {
         if ($league instanceof League) {
             // We do this so IDEs don't complain about (Group) $league not having a getLeagueTable method
             $table = $league->getLeagueTable();
+        } else {
+            $this->fail('League should be an instance of League');
         }
 
         $this->assertTrue($league->isComplete(), 'Group should be found as completed');
@@ -375,6 +381,8 @@ final class LeagueTest extends TestCase {
         if ($league instanceof League) {
             // We do this so IDEs don't complain about (Group) $league not having a getLeagueTable method
             $table = $league->getLeagueTable();
+        } else {
+            $this->fail('League should be an instance of League');
         }
 
         $this->assertTrue($league->isComplete(), 'Group should be found as completed');
@@ -464,6 +472,8 @@ final class LeagueTest extends TestCase {
         if ($league instanceof League) {
             // We do this so IDEs don't complain about (Group) $league not having a getLeagueTable method
             $table = $league->getLeagueTable();
+        } else {
+            $this->fail('League should be an instance of League');
         }
 
         $this->assertTrue($league->isComplete(), 'Group should be found as completed');
@@ -553,6 +563,8 @@ final class LeagueTest extends TestCase {
         if ($league instanceof League) {
             // We do this so IDEs don't complain about (Group) $league not having a getLeagueTable method
             $table = $league->getLeagueTable();
+        } else {
+            $this->fail('League should be an instance of League');
         }
 
         $this->assertTrue($league->isComplete(), 'Group should be found as completed');
@@ -581,7 +593,7 @@ final class LeagueTest extends TestCase {
         $tm1->setPD(3);
         $tm1->setBP(0);
         $tm1->setPP(0);
-        $tm1->setPTS(4);
+        $tm1->setPTS(5);
         $tm1->getH2H()->TM2 = 1;
         $tm1->getH2H()->TM3 = -1;
         $tm2 = new LeagueTableEntry($league, 'TM2', 'Team 2');
@@ -622,6 +634,8 @@ final class LeagueTest extends TestCase {
         if ($league instanceof League) {
             // We do this so IDEs don't complain about (Group) $league not having a getLeagueTable method
             $table = $league->getLeagueTable();
+        } else {
+            $this->fail('League should be an instance of League');
         }
 
         $this->assertTrue($league->isComplete(), 'Group should be found as completed');
@@ -649,7 +663,7 @@ final class LeagueTest extends TestCase {
         $tm1->setPD(3);
         $tm1->setBP(0);
         $tm1->setPP(0);
-        $tm1->setPTS(4);
+        $tm1->setPTS(5);
         $tm1->getH2H()->TM2 = 1;
         $tm1->getH2H()->TM3 = -1;
         $tm2 = new LeagueTableEntry($league, 'TM2', 'Team 2');
@@ -690,6 +704,8 @@ final class LeagueTest extends TestCase {
         if ($league instanceof League) {
             // We do this so IDEs don't complain about (Group) $league not having a getLeagueTable method
             $table = $league->getLeagueTable();
+        } else {
+            $this->fail('League should be an instance of League');
         }
 
         $this->assertTrue($league->isComplete(), 'Group should be found as completed');
@@ -758,6 +774,8 @@ final class LeagueTest extends TestCase {
         if ($league instanceof League) {
             // We do this so IDEs don't complain about (Group) $league not having a getLeagueTable method
             $table = $league->getLeagueTable();
+        } else {
+            $this->fail('League should be an instance of League');
         }
 
         $this->assertTrue($league->isComplete(), 'Group should be found as completed');
@@ -785,7 +803,7 @@ final class LeagueTest extends TestCase {
         $tm1->setPD(3);
         $tm1->setBP(0);
         $tm1->setPP(0);
-        $tm1->setPTS(4);
+        $tm1->setPTS(5);
         $tm1->getH2H()->TM2 = 1;
         $tm1->getH2H()->TM3 = -1;
         $tm2 = new LeagueTableEntry($league, 'TM2', 'Team 2');
@@ -826,6 +844,8 @@ final class LeagueTest extends TestCase {
         if ($league instanceof League) {
             // We do this so IDEs don't complain about (Group) $league not having a getLeagueTable method
             $table = $league->getLeagueTable();
+        } else {
+            $this->fail('League should be an instance of League');
         }
 
         $this->assertTrue($league->isComplete(), 'Group should be found as completed');
@@ -894,6 +914,8 @@ final class LeagueTest extends TestCase {
         if ($league instanceof League) {
             // We do this so IDEs don't complain about (Group) $league not having a getLeagueTable method
             $table = $league->getLeagueTable();
+        } else {
+            $this->fail('League should be an instance of League');
         }
 
         $this->assertTrue($league->isComplete(), 'Group should be found as completed');
@@ -974,6 +996,8 @@ final class LeagueTest extends TestCase {
         if ($league instanceof League) {
             // We do this so IDEs don't complain about (Group) $league not having a getLeagueTable method
             $table = $league->getLeagueTable();
+        } else {
+            $this->fail('League should be an instance of League');
         }
 
         $this->assertFalse($league->isComplete());
@@ -1057,6 +1081,8 @@ final class LeagueTest extends TestCase {
         if ($league instanceof League) {
             // We do this so IDEs don't complain about (Group) $league not having a getLeagueTable method
             $table = $league->getLeagueTable();
+        } else {
+            $this->fail('League should be an instance of League');
         }
 
         $this->assertFalse($league->isComplete());
@@ -1140,6 +1166,8 @@ final class LeagueTest extends TestCase {
         if ($league instanceof League) {
             // We do this so IDEs don't complain about (Group) $league not having a getLeagueTable method
             $table = $league->getLeagueTable();
+        } else {
+            $this->fail('League should be an instance of League');
         }
 
         $this->assertFalse($league->isComplete());
@@ -1217,6 +1245,8 @@ final class LeagueTest extends TestCase {
         if ($league instanceof League) {
             // We do this so IDEs don't complain about (Group) $league not having a getLeagueTable method
             $table = $league->getLeagueTable();
+        } else {
+            $this->fail('League should be an instance of League');
         }
 
         $this->assertTrue($league->isComplete(), 'Group should be found as completed');
@@ -1295,6 +1325,8 @@ final class LeagueTest extends TestCase {
         if ($league instanceof League) {
             // We do this so IDEs don't complain about (Group) $league not having a getLeagueTable method
             $table = $league->getLeagueTable();
+        } else {
+            $this->fail('League should be an instance of League');
         }
 
         $this->assertTrue($league->isComplete(), 'Group should be found as completed');
@@ -1314,6 +1346,8 @@ final class LeagueTest extends TestCase {
         if ($league instanceof League) {
             // We do this so IDEs don't complain about (Group) $league not having a getLeagueTable method
             $table = $league->getLeagueTable();
+        } else {
+            $this->fail('League should be an instance of League');
         }
 
         $this->assertEquals('Position is decided by points, then wins, then losses, then head-to-head, then points for, then points against, then points difference, then sets for, then sets against, then sets difference, then bonus points, then penalty points', $table->getOrderingText());
@@ -1330,6 +1364,8 @@ final class LeagueTest extends TestCase {
         if ($league instanceof League) {
             // We do this so IDEs don't complain about (Group) $league not having a getLeagueTable method
             $table = $league->getLeagueTable();
+        } else {
+            $this->fail('League should be an instance of League');
         }
 
         $this->assertEquals('', $table->getScoringText());
@@ -1354,6 +1390,8 @@ final class LeagueTest extends TestCase {
         if ($league instanceof League) {
             // We do this so IDEs don't complain about (Group) $league not having a getLeagueTable method
             $table = $league->getLeagueTable();
+        } else {
+            $this->fail('League should be an instance of League');
         }
         $this->assertCount(3, $table->entries);
         $this->assertEquals('TA', $table->entries[0]->getTeamID());

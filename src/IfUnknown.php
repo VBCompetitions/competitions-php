@@ -195,7 +195,7 @@ final class IfUnknown implements JsonSerializable, MatchContainerInterface
      * @param int $flags Flags to filter matches
      * @return array
      */
-    public function getMatches(string $team_id = null, int $flags = 0) : array
+    public function getMatches(?string $team_id = null, int $flags = 0) : array
     {
         return $this->matches;
     }

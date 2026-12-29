@@ -37,7 +37,7 @@ class ICS {
      *
      * @return string The ICS file's content disposition, i.e. "attachment; filename={filename}"
      */
-    public function getContentDisposition(string $team_id, string $filename = null) : string
+    public function getContentDisposition(string $team_id, ?string $filename = null) : string
     {
         if (!$this->competition->hasTeam($team_id)) {
             throw new Exception('Team with ID "'.$team_id.'" does not exist', 1);
@@ -65,7 +65,7 @@ class ICS {
      *
      * @return string The body of the calendar
      */
-    public function getCalendar(string $unique_id, string $team_id = null) : string
+    public function getCalendar(string $unique_id, ?string $team_id = null) : string
     {
         if ($team_id !== null && !$this->competition->hasTeam($team_id)) {
             throw new Exception('Team with ID "'.$team_id.'" does not exist');

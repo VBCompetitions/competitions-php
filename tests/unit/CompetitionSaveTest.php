@@ -129,6 +129,16 @@ final class CompetitionSaveTest extends TestCase {
         $this->assertNull($saved_competition->getNotes());
     }
 
+    public function testCompetitionSaveCompetitionWithDescription() : void
+    {
+        $competition = Competition::loadFromFile(realpath(join(DIRECTORY_SEPARATOR, array(__DIR__, 'competitions'))), 'competition-with-description.json');
+        $competition->setName('Saved Competition');
+        $competition->saveToFile(realpath(join(DIRECTORY_SEPARATOR, array(__DIR__, 'competitions', 'save'))), 'competition-with-description.json');
+        $saved_competition = Competition::loadFromFile(realpath(join(DIRECTORY_SEPARATOR, array(__DIR__, 'competitions', 'save'))), 'competition-with-description.json');
+        $this->assertEquals('This is a description', $competition->getDescription()[0]);
+        $this->assertEquals('This is a description', $saved_competition->getDescription()[0]);
+    }
+
     public function testCompetitionSaveCompetitionWithPlayers() : void
     {
         $competition = Competition::loadFromFile(realpath(join(DIRECTORY_SEPARATOR, array(__DIR__, 'players'))), 'players.json');

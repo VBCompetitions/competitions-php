@@ -107,6 +107,8 @@
             "points": {
               "win": 1,
               "winByOne": 1,
+              "lose": 0,
+              "loseByOne": 0,
               "perSet": 1
             }
           },
@@ -163,6 +165,8 @@
             "points": {
               "win": 1,
               "winByOne": 1,
+              "lose": 0,
+              "loseByOne": 0,
               "perSet": 1
             }
           },

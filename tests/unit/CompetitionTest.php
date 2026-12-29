@@ -630,6 +630,14 @@ final class CompetitionTest extends TestCase {
         $this->assertNull($competition->getNotes());
     }
 
+    public function testCompetitionWithDescription() : void
+    {
+        $competition = Competition::loadFromFile(realpath(join(DIRECTORY_SEPARATOR, array(__DIR__, 'competitions'))), 'competition-with-description.json');
+        $this->assertEquals('This is a description', $competition->getDescription()[0]);
+        $competition->setDescription(['This is a new description']);
+        $this->assertEquals('This is a new description', $competition->getDescription()[0]);
+    }
+
     public function testCompetitionConstructorBadName() : void
     {
         try {

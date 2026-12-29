@@ -524,7 +524,7 @@ abstract class Group implements JsonSerializable, MatchContainerInterface
      *                   </ul>
      * @return array<MatchInterface|BreakInterface>
      */
-    public function getMatches(string $id = null, int $flags = 0) : array
+    public function getMatches(?string $id = null, int $flags = 0) : array
     {
         if ($id === null ||
             $flags & VBC_MATCH_ALL_IN_GROUP ||
@@ -978,7 +978,13 @@ abstract class Group implements JsonSerializable, MatchContainerInterface
         // Look up each reference to see if it leads back to this team
         foreach ($this->stg_grp_lookup as $stage_and_group) {
             $group = $this->competition->getStage($stage_and_group->stage)->getGroup($stage_and_group->group);
-            if ((!$group->isComplete() && $group->teamHasMatches($id)) || $group->teamMayHaveMatches($id)) {
+
+            // There is the potential for an infinite loop here that is hit with a group containing references to matches in itself
+            // (like a knockout group with semis and finals). Each self reference makes the code call teamMayHaveMatches() in this
+            // group again.  If there _might_ be matches then there must be references to outside of this group (otherwise there
+            // wouldn't be a question of _might_ - there _would_ be matches), and those _will_ be checked, so we can just skip
+            // checking whether references to this group lead to the specified team
+            if ((!$group->isComplete() && $group->teamHasMatches($id)) || ($this->id !== $group->getID() && $group->teamMayHaveMatches($id))) {
                 return true;
             }
         }
@@ -998,7 +1004,7 @@ abstract class Group implements JsonSerializable, MatchContainerInterface
      *                   </ul>
      * @return array<string>
      */
-    public function getMatchDates(string $team_id = null, int $flags = VBC_MATCH_PLAYING) : array
+    public function getMatchDates(?string $team_id = null, int $flags = VBC_MATCH_PLAYING) : array
     {
         $match_dates = [];
         if ($team_id === null || $team_id === CompetitionTeam::UNKNOWN_TEAM_ID || $flags & VBC_MATCH_ALL) {
@@ -1041,7 +1047,7 @@ abstract class Group implements JsonSerializable, MatchContainerInterface
      *                   </ul>
      * @return array<MatchInterface>
      */
-    public function getMatchesOnDate(string $date, string $team_id = null, int $flags = VBC_MATCH_ALL) : array
+    public function getMatchesOnDate(string $date, ?string $team_id = null, int $flags = VBC_MATCH_ALL) : array
     {
         $matches = [];
         if ($team_id === null || $team_id === CompetitionTeam::UNKNOWN_TEAM_ID || $flags & VBC_MATCH_ALL) {

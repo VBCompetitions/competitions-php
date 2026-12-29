@@ -82,7 +82,7 @@ class HTML {
      * @param object|null  $config The configuration object
      * @return object The modified configuration object
      */
-    private static function enrichLeagueConfig(LeagueTable $table, object $config = null) : object
+    private static function enrichLeagueConfig(LeagueTable $table, ?object $config = null) : object
     {
         if ($config === null) {
             $config = new stdClass();
@@ -164,7 +164,7 @@ class HTML {
      * @param object|null  $config The configuration object
      * @return object The modified configuration object
      */
-    private static function enrichMatchConfig(MatchContainerInterface $match_container, object $config = null) : object
+    private static function enrichMatchConfig(MatchContainerInterface $match_container, ?object $config = null) : object
     {
         if ($config === null) {
             $config = new stdClass();
@@ -846,7 +846,7 @@ class HTML {
      *
      * @return string the HTML table as a string
      */
-    public static function getMatchesHTML(MatchContainerInterface $match_container, object $config = null, string $team_id = null, int $flags = 1) : string
+    public static function getMatchesHTML(MatchContainerInterface $match_container, ?object $config = null, ?string $team_id = null, int $flags = 1) : string
     {
         /* TODO
 
@@ -989,7 +989,7 @@ class HTML {
      *
      * @return object An object containing the match information suitable for generating HTML from
      */
-    public static function getMatchesForHTML(MatchContainerInterface $match_container, object $config = null, string $team_id = null, int $flags = 1) : object
+    public static function getMatchesForHTML(MatchContainerInterface $match_container, ?object $config = null, ?string $team_id = null, int $flags = 1) : object
     {
         $config = HTML::enrichMatchConfig($match_container, $config);
         $table = new stdClass();
@@ -1122,7 +1122,7 @@ class HTML {
      *
      * @return string string The generated HTML for league table
      */
-    public static function getLeagueTableHTML(League $league, object $config = null, string $team_id = null) : string
+    public static function getLeagueTableHTML(League $league, ?object $config = null, ?string $team_id = null) : string
     {
         $config = HTML::enrichLeagueConfig($league->getLeagueTable(), $config);
         $league_table = HTML::getLeagueTableForHTML($league, $config, $team_id);
@@ -1211,7 +1211,7 @@ class HTML {
      *
      * @return object An object containing the league table information suitable for generating HTML from
      */
-    public static function getLeagueTableForHTML(League $league, object $config = null, string $team_id = null) : object
+    public static function getLeagueTableForHTML(League $league, ?object $config = null, ?string $team_id = null) : object
     {
         $config = HTML::enrichLeagueConfig($league->getLeagueTable(), $config);
         $table = new stdClass();
@@ -1238,7 +1238,7 @@ class HTML {
      *
      * @return string the HTML table as a string
      */
-    public static function getFinalStandingHTML(Knockout $knockout, string $team_id = null) : string
+    public static function getFinalStandingHTML(Knockout $knockout, ?string $team_id = null) : string
     {
         if ($knockout->getKnockoutConfig() === null) {
             return '';
@@ -1305,7 +1305,7 @@ class HTML {
      *
      * @return object An object containing the final standing information suitable for generating HTML from
      */
-    public static function getFinalStandingForHTML(Knockout $knockout, string $team_id = null) : object
+    public static function getFinalStandingForHTML(Knockout $knockout, ?string $team_id = null) : object
     {
         $table = new stdClass();
 

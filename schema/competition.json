@@ -43,6 +43,15 @@
       "minLength": 1,
       "maxLength": 10000
     },
+    "description": {
+      "description": "An array of string values as a verbose description of the nature of the competition, e.g. 'The men's cup tournament for the region'",
+      "type": "array",
+      "items": {
+        "description": "A part of the description of this competition",
+        "type": "string",
+        "minLength": 1
+      }
+    },
     "contacts": {
       "description": "A list of contact details for the competition",
       "type": "array",
@@ -553,24 +562,24 @@
                           "default": 0
                         },
                         "win": {
-                          "description": "Number of league points for winning (by 2 sets or more if playing sets)",
+                          "description": "When the matches are played in sets this is the number of league points for winning by 2 sets or more.  When the matches use continuous scoring this is the number of points for winning the match",
                           "type": "integer",
                           "default": 3
                         },
                         "winByOne": {
-                          "description": "Number of league points for winning by 1 set",
+                          "description": "When the matches are played in sets this is the number of league points for winning by 1 set (and the value of the \"win\" configuration parameter is not applied).  When the matches use continuous scoring this is ignored",
                           "type": "integer",
-                          "default": 0
+                          "default": 2
                         },
                         "lose": {
-                          "description": "Number of league points for losing (by 2 sets or more if playing sets)",
+                          "description": "When the matches are played in sets this is the number of league points for losing by 2 sets or more.  When the matches use continuous scoring this is the number of points for losing the match",
                           "type": "integer",
                           "default": 0
                         },
                         "loseByOne": {
-                          "description": "Number of league points for losing by 1 set",
+                          "description": "When the matches are played in sets this is the number of league points for losing by 1 set (and the value of the \"lose\" configuration parameter is not applied).  When the matches use continuous scoring this is ignored",
                           "type": "integer",
-                          "default": 0
+                          "default": 1
                         },
                         "forfeit": {
                           "description": "Number of league penalty points for forfeiting a match.  This should be a positive number and will be subtracted from a team's league points for each forfeited match",
@@ -586,11 +595,12 @@
                   ]
                 },
                 "matchType": {
-                  "description": "Are the matches played in sets or continuous points.  If this has the value 'sets' then the property 'sets' must be defined",
+                  "description": "'sets' means that the match is played in sets and the winner is the team with the most sets.  'continuous' means that the match is played using continuous scoring and the winner is the team with the most points.  'sets-continuous' means that the match is played in sets but if the team have equal number of sets then the winner is determined by the total number of points.  If this has the value 'sets' or 'sets-continuous' then the property 'sets' must be defined",
                   "type": "string",
                   "enum": [
                     "sets",
-                    "continuous"
+                    "continuous",
+                    "sets-continuous"
                   ]
                 },
                 "sets": {
