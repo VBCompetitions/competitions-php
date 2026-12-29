@@ -44,7 +44,7 @@ interface MatchContainerInterface {
      *                   </ul>
      * @return array<MatchInterface>
      */
-    public function getMatches(string $team_id = null, int $flags = 0) : array;
+    public function getMatches(?string $team_id = null, int $flags = 0) : array;
 
     // teamHasMatches
     // teamHasOfficiating

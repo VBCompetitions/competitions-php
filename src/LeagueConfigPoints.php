@@ -20,13 +20,13 @@ final class LeagueConfigPoints implements JsonSerializable
     private int $win = 3;
 
     /** @var int Number of league points for winning by 1 set */
-    private int $win_by_one = 0;
+    private int $win_by_one = 2;
 
     /** @var int Number of league points for losing (by 2 sets or more if playing sets) */
     private int $lose = 0;
 
     /** @var int Number of league points for losing by 1 set */
-    private int $lose_by_one = 0;
+    private int $lose_by_one = 1;
 
     /** @var int Number of league penalty points for forfeiting a match */
     private int $forfeit = 0;

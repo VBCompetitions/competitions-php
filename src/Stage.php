@@ -311,7 +311,7 @@ final class Stage implements JsonSerializable, MatchContainerInterface
      *                   </ul>
      * @return array<MatchInterface>
      */
-    public function getMatches(string $id = null, int $flags = 0) : array
+    public function getMatches(?string $id = null, int $flags = 0) : array
     {
         /*
             TODO when should we include breaks?
@@ -782,7 +782,7 @@ final class Stage implements JsonSerializable, MatchContainerInterface
      *                   </ul>
      * @return array<string>
      */
-    public function getMatchDates(string $id = null, int $flags = VBC_MATCH_PLAYING) : array
+    public function getMatchDates(?string $id = null, int $flags = VBC_MATCH_PLAYING) : array
     {
         $match_dates = [];
         foreach ($this->groups as $group) {
@@ -807,7 +807,7 @@ final class Stage implements JsonSerializable, MatchContainerInterface
      *                   </ul>
      * @return array<MatchInterface>
      */
-    public function getMatchesOnDate(string $date, string $id = null, int $flags = VBC_MATCH_ALL) : array
+    public function getMatchesOnDate(string $date, ?string $id = null, int $flags = VBC_MATCH_ALL) : array
     {
         $matches = [];
         foreach ($this->groups as $group) {
