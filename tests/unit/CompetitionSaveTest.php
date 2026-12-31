@@ -202,6 +202,22 @@ final class CompetitionSaveTest extends TestCase {
         $this->assertCount(3, $saved_competition->getClub('SOU')->getTeams());
     }
 
+    public function testCompetitionSaveCompetitionWithClubsWithContacts() : void
+    {
+        $competition = Competition::loadFromFile(realpath(join(DIRECTORY_SEPARATOR, array(__DIR__, 'clubcontacts'))), 'contacts.json');
+        $competition->setName('Saved Competition');
+        $competition->saveToFile(realpath(join(DIRECTORY_SEPARATOR, array(__DIR__, 'competitions', 'save'))), 'competition-with-clubs-with-contacts.json');
+        $saved_competition = Competition::loadFromFile(realpath(join(DIRECTORY_SEPARATOR, array(__DIR__, 'competitions', 'save'))), 'competition-with-clubs-with-contacts.json');
+
+        $this->assertEquals('The Club', $competition->getClub('CL1')->getName());
+        $this->assertEquals('The Club', $saved_competition->getClub('CL1')->getName());
+
+        $this->assertIsArray($saved_competition->getClub('CL1')->getTeams());
+        $this->assertCount(2, $saved_competition->getClub('CL1')->getTeams());
+        $this->assertIsArray($saved_competition->getClub('CL1')->getContacts());
+        $this->assertCount(7, $saved_competition->getClub('CL1')->getContacts());
+    }
+
     public function testCompetitionSaveMatchWithManagerTeam() : void
     {
         $competition = Competition::loadFromFile(realpath(join(DIRECTORY_SEPARATOR, array(__DIR__, 'manager'))), 'manager-team.json');
