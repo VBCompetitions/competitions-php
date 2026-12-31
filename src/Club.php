@@ -88,21 +88,22 @@ final class Club implements JsonSerializable
     }
 
     /**
-     * Return the list of team definition suitable for saving into a competition file
+     * Return the list of club definition suitable for saving into a competition file
      *
      * @return mixed
      */
     public function jsonSerialize() : mixed
     {
-        $team = new stdClass();
-        $team->id = $this->id;
-        $team->name = $this->name;
-
-        if ($this->notes !== null) {
-            $team->notes = $this->notes;
+        $club = new stdClass();
+        $club->id = $this->id;
+        $club->name = $this->name;
+        if (count($this->contacts) > 0) {
+            $club->contacts = $this->contacts;
         }
-
-        return $team;
+        if ($this->notes !== null) {
+            $club->notes = $this->notes;
+        }
+        return $club;
     }
 
     /**

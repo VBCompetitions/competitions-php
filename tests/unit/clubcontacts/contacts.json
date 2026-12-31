@@ -60,11 +60,13 @@
   "teams": [
     {
       "id": "TM1",
-      "name": "Team 1"
+      "name": "Team 1",
+      "club": "CL1"
     },
     {
       "id": "TM2",
-      "name": "Team 2"
+      "name": "Team 2",
+      "club": "CL1"
     },
     {
       "id": "TM3",
